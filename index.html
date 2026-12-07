@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+.cover{width:100%;height:220px;object-fit:cover;background:#222;display:block}
+.profile-wrap{text-align:center;margin-top:-65px}
+.profile{width:130px;height:130px;border-radius:50%;border:4px solid #000;object-fit:cover;background:#333}
+.name{font-size:32px;font-weight:900;color:#fff;margin-top:10px}
+.bio{font-size:16px;color:#ddd;margin-top:6px;white-space:pre-wrap}
+.container{max-width:650px;margin:20px auto;padding:0 16px 40px}
+.section-title{font-size:20px;font-weight:700;color:#fff;margin:28px 0 8px}
+.article{font-size:15px;font-weight:400;color:#ccc;line-height:1.6;white-space:pre-wrap}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill{border:1px solid #555;border-radius:20px;padding:6px 14px;font-size:14px;color:#ddd}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.min-btn{
+  background:transparent !important;
+  background-color:transparent !important;
+  border:1px solid #fff;
+  color:#fff;
+  padding:9px 18px;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+.min-btn:active{opacity:0.6}
+#secureOverlay{position:fixed;inset:0;background:#000;z-index:99999;display:none}
+body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+img{ -webkit-user-drag:none; pointer-events:none; }
+/* ADDED - Certificate */
+.cert-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.cert-card{border:1px solid #444;border-radius:12px;padding:14px;background:#111}
+.cert-card b{font-size:16px;color:#fff;display:block;margin-bottom:4px}
+.cert-card span{font-size:14px;color:#ccc;line-height:1.5;white-space:pre-wrap}
+/* ADDED - Certificate Gallery Swipe - আগেরটা মুছা হয় নাই, এটা override করবে */
+.cert-list{
+  flex-direction:row !important;
+  overflow-x:auto !important;
+  scroll-snap-type:x mandatory !important;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:6px;
+  gap:12px !important;
+}
+.cert-list::-webkit-scrollbar{display:none}
+.cert-card{
+  flex:0 0 auto !important;
+  scroll-snap-align:start;
+  max-width:85vw;
+  width:auto;
+}
+.cert-card img{
+  width:auto !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:60vh;
+  object-fit:contain !important;
+  display:block;
+  margin-top:10px;
+  border-radius:10px;
+}
+.cert-swipe-hint{font-size:12px;color:#888;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="secureOverlay"></div>
+<img id="coverImg" class="cover" src="https://i.postimg.cc/jqMNs9Sy/file-0000000071508211abed28106527829d.png">
+<div class="profile-wrap">
+  <img id="profileImg" class="profile" src="https://i.postimg.cc/MTzP8R3t/file-0000000011e081f4a52ae0e12b93eb8c.png">
+  <div id="name" class="name">Barkat Ali Sajeeb</div>
+  <div id="bio" class="bio">༺❀༻লা ইলাহা ইল্লাল্লাহু মুহাম্মাদুর রাসূলুল্লাহ ﷺ ༺❀༻</div>
+</div>
+<div class="container">
+  <div class="section-title">About</div>
+  <div id="about" class="article">About লেখা এখানে আসবে</div>
+  <div class="section-title">Skill</div>
+  <div id="skills" class="skill-list"></div>
+  <div class="section-title">Success</div>
+  <div id="success" class="article">Success লেখা এখানে আসবে</div>
+  <!-- ADDED - Certificate Section -->
+  <div class="section-title">Certificate</div>
+  <div id="certificates" class="cert-list"></div>
+  <!-- ADDED - Swipe Hint -->
+  <div class="cert-swipe-hint"></div>
+  <div class="section-title">Contact</div>
+  <div id="contacts" class="contacts"></div>
+</div>
+<script>
+let data = JSON.parse(localStorage.getItem('portfolioData') || '{}');
+if(data.cover) document.getElementById('coverImg').src = data.cover;
+if(data.profile) document.getElementById('profileImg').src = data.profile;
+if(data.name) document.getElementById('name').innerText = data.name;
+if(data.bio) document.getElementById('bio').innerText = data.bio;
+if(data.about) document.getElementById('about').value=old.about;
+if(data.about) document.getElementById('about').innerText = data.about;
+if(data.success) document.getElementById('success').innerText = data.success;
+if(data.skills){
+  document.getElementById('skills').innerHTML = data.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
+}
+if(data.contacts){
+  document.getElementById('contacts').innerHTML = data.contacts.map(c=>{
+    let link = c.link;
+    if(c.type==='google') link = 'mailto:'+c.link;
+    if(c.type==='yahoo') link = 'mailto:'+c.link;
+    return `<a class="min-btn" href="${link}" target="_blank">${c.name}</a>`;
+  }).join('');
+}
+</script>
+<script>
+const overlay = document.getElementById('secureOverlay');
+function blackScreen(){ overlay.style.display='block'; setTimeout(()=>{ overlay.style.display='none'; }, 1200); }
+document.addEventListener('keyup', (e) => {
+  if(e.key === 'PrintScreen' || e.key === 'PrtSc'){ blackScreen(); navigator.clipboard.writeText(''); }
+});
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if(document.hidden) overlay.style.display='block'; else overlay.style.display='none'; });
+window.addEventListener('blur', () => { overlay.style.display='block'; });
+window.addEventListener('focus', () => { overlay.style.display='none'; });
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyB1Bh3T7RRcKk9cxw3WS4Wy5Hp-1dBB3GE",
+  authDomain: "about-me-1add4.firebaseapp.com",
+  databaseURL: "https://about-me-1add4-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "about-me-1add4",
+  storageBucket: "about-me-1add4.firebasestorage.app",
+  messagingSenderId: "1086567380189",
+  appId: "1:1086567380189:web:d65d896c5fcc0267c9d734",
+  measurementId: "G-V78L0DNLVF"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+onValue(ref(db, 'portfolio'), (snapshot) => {
+  const d = snapshot.val();
+  if(!d) return;
+  if(d.cover) document.getElementById('coverImg').src = d.cover;
+  if(d.profile) document.getElementById('profileImg').src = d.profile;
+  if(d.name) document.getElementById('name').innerText = d.name;
+  if(d.bio) document.getElementById('bio').innerText = d.bio;
+  if(d.about) document.getElementById('about').innerText = d.about;
+  if(d.success) document.getElementById('success').innerText = d.success;
+  if(d.skills) document.getElementById('skills').innerHTML = d.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
+  if(d.contacts){
+    document.getElementById('contacts').innerHTML = d.contacts.map(c=>{
+      let link = c.link;
+      if(c.type==='google') link = 'mailto:'+c.link;
+      if(c.type==='yahoo') link = 'mailto:'+c.link;
+      return `<a class="min-btn" href="${link}" target="_blank">${c.name}</a>`;
+    }).join('');
+  }
+});
+</script>
+<!-- ADDED - Smart Contact + Certificate - আগের কোডে হাত দেওয়া হয় নাই -->
+<script type="module">
+import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const db2 = getDatabase(getApps().length ? getApp() : null);
+function smartLink(c){
+  let name = (c.name||'').toLowerCase();
+  let link = (c.link||'').trim();
+  if(c.type==='google' || c.type==='yahoo' || link.includes('@')){
+    return `mailto:${link}?subject=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
+  }
+  if(name.includes('whatsapp') || name.includes('whats')){
+    let num = link.replace(/[^0-9+]/g,'').replace(/^\+/,'');
+    if(num.startsWith('0')) num = '880' + num.slice(1);
+    return `https://wa.me/${num}?text=${encodeURIComponent('Assalamu Alaikum,')}`;
+  }
+  if(name.includes('telegram')){
+    let u = link.replace('https://t.me/','').replace('@','');
+    return `https://t.me/${u}`;
+  }
+  if(name.includes('call') || name.includes('phone') || name.includes('mobile') || /^[+0-9 ]+$/.test(link)){
+    return `tel:${link.replace(/[^0-9+]/g,'')}`;
+  }
+  if(link.startsWith('http')) return link;
+  if(name.includes('facebook')) return `https://facebook.com/${link}`;
+  if(name.includes('instagram')) return `https://instagram.com/${link.replace('@','')}`;
+  if(name.includes('tiktok')) return `https://tiktok.com/@${link.replace('@','')}`;
+  return link;
+}
+// ADDED - Certificate Gallery + Image Link - আগের renderCerts এর বদলে এটা চলবে
+function renderCerts(text){
+  const box = document.getElementById('certificates');
+  if(!text){ box.innerHTML=''; return; }
+  box.innerHTML = text.split('\n').filter(l=>l.trim()).map(line=>{
+    let parts = line.split('|');
+    let title = (parts[0]||'').trim();
+    let desc = (parts[1]||'').trim();
+    let img = (parts[2]||'').trim();
+    return `<div class="cert-card"><b>${title}</b><span>${desc}</span>${img ? `<img src="${img}" alt="${title}" loading="lazy">` : ''}</div>`;
+  }).join('');
+}
+function renderContactsSmart(contacts){
+  document.getElementById('contacts').innerHTML = contacts.map(c=>{
+    return `<a class="min-btn" href="${smartLink(c)}">${c.name}</a>`;
+  }).join('');
+}
+try{
+  let d = JSON.parse(localStorage.getItem('portfolioData')||'{}');
+  if(d.certificates) renderCerts(d.certificates);
+  if(d.contacts) renderContactsSmart(d.contacts);
+}catch(e){}
+onValue(ref(db2,'portfolio'), (snap)=>{
+  const d = snap.val(); if(!d) return;
+  if(d.certificates) renderCerts(d.certificates);
+  if(d.contacts) renderContactsSmart(d.contacts);
+});
+</script>
+<script type="module">
+import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const db3 = getDatabase(getApps().length ? getApp() : null);
+const today = new Date().toISOString().slice(0,10);
+if(!sessionStorage.getItem('counted')){
+  sessionStorage.setItem('counted','1');
+  get(ref(db3,'visitors')).then(s=>{
+    const v = s.val() || {total:0, daily:{}};
+    const newTotal = (v.total||0)+1;
+    const newDaily = (v.daily && v.daily[today] || 0)+1;
+    update(ref(db3,'visitors'), { total:newTotal, [`daily/${today}`]: newDaily });
+  }).catch(()=>{});
+}
+</script>
+</body>
+</html>
