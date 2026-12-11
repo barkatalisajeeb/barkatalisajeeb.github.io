@@ -2,10 +2,13 @@
 <html lang="bn">
 <head>
 <title>Barkat Ali Sajeeb | Founder of APK Galaxy</title>
-<meta name="description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy">
+<meta name="description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy. বরকত আলী সজীব - Android & iOS App Developer, APK Expert.">
+<meta name="author" content="Barkat Ali Sajeeb">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="Barkat Ali Sajeeb, Borkot Ali Sojib, Borkot Ali Sajib, Borkot Ali Sazib, Borkot Ali Sajeeb, Barkat Ali Sajib, Barkat Ali Sojib, Barkat Ali Sajeb, Barket Ali Sajeeb, Barkot Ali Sajeeb, Barakat Ali Sajeeb, Borkat Ali Sajeeb, Barkat Sajeeb, Barkat Ali, Barkat Ali Sajeeb Developer, Barkat Ali Sajeeb APK Galaxy, বরকত আলী সজীব, বরকত আলি সজিব, বরকত আলী সজীপ, বরকত আলি সজিপ, বরকত আলী সজিপ, বরকত, আলী, সজীব, সজিপ, সজিব, বারকাত আলী সজীব, বরকাত আলি সজিব, বরকত আলী সজীব ডেভেলপার, বরকত সজীব, আলী সজীব, APK Galaxy, APK Galaxy Developer, Barkat APK Galaxy, বরকত আলী সজীব APK Galaxy">
 
 <meta property="og:title" content="Barkat Ali Sajeeb | Founder of APK Galaxy">
-<meta property="og:description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy">
+<meta property="og:description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy. বরকত আলী সজীব - Android & iOS App Developer.">
 <meta property="og:image" content="https://i.postimg.cc/wvBLg0cX/846e03e1bc9afb22427f887b9460d7e0c49a9f5c219a81d7646d8dff8c5e9c5b.webp">
 <meta property="og:url" content="https://barkatalisajeeb.github.io/">
 <meta property="og:type" content="website">
@@ -105,31 +108,25 @@ function getContactLink(c){
   let name = (c.name||'').toLowerCase();
   let link = (c.link||'').trim();
   let isRealEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(link);
-  // 1. Gmail / Email - শুধু আসল ইমেইল হলেই Gmail ওয়েবসাইটে যাবে, অ্যাপ না থাকলেও ব্রাউজারে খুলবে
   if(name.includes('gmail') || name.includes('email') || name.includes('mail') || c.type==='google' || c.type==='yahoo' || isRealEmail){
     if(link.includes('@yahoo.')){
       return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(link)}&subject=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
     }
     return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(link)}&su=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
   }
-  // 2. WhatsApp
   if(name.includes('whatsapp') || name.includes('whats')){
     let num = link.replace(/[^0-9+]/g,'').replace(/^\+/,'');
     if(num.startsWith('0')) num = '880' + num.slice(1);
     return `https://wa.me/${num}?text=${encodeURIComponent('Assalamu Alaikum,')}`;
   }
-  // 3. Telegram
   if(name.includes('telegram')){
     let u = link.replace('https://t.me/','').replace('@','').replace('/','');
     return `https://t.me/${u}`;
   }
-  // 4. Call
   if(name.includes('call') || name.includes('phone') || name.includes('mobile') || /^[+0-9 ]+$/.test(link)){
     return `tel:${link.replace(/[^0-9+]/g,'')}`;
   }
-  // 5. লিংক দেওয়া থাকলে সরাসরি ওই লিংক - অ্যাপ থাকলে অ্যাপে, না থাকলে ব্রাউজারে খুলবে
   if(link.startsWith('http')) return link;
-  // 6. @username হলে নাম দিয়ে লিংক বানাও, Gmail এ পাঠাবে না
   if(name.includes('facebook')) return `https://facebook.com/${link.replace('@','')}`;
   if(name.includes('instagram')) return `https://instagram.com/${link.replace('@','')}`;
   if(name.includes('tiktok')) return `https://tiktok.com/@${link.replace('@','')}`;
