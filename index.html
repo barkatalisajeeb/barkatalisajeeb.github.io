@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<title>Barkat Ali Sajeeb | Founder of APK Galaxy</title>
+<meta name="description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy">
+
+<meta property="og:title" content="Barkat Ali Sajeeb | Founder of APK Galaxy">
+<meta property="og:description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy">
+<meta property="og:image" content="https://i.postimg.cc/wvBLg0cX/846e03e1bc9afb22427f887b9460d7e0c49a9f5c219a81d7646d8dff8c5e9c5b.webp">
+<meta property="og:url" content="https://barkatalisajeeb.github.io/">
+<meta property="og:type" content="website">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barkat Ali Sajeeb - Official Website</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000;color:#fff}
@@ -93,6 +100,50 @@ img{ -webkit-user-drag:none; pointer-events:none; }
   <div id="contacts" class="contacts"></div>
 </div>
 <script>
+// FIXED - একটাই smartLink, সব জায়গায় এটাই চলবে। @username কে আর Gmail ভাববে না
+function getContactLink(c){
+  let name = (c.name||'').toLowerCase();
+  let link = (c.link||'').trim();
+  let isRealEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(link);
+  // 1. Gmail / Email - শুধু আসল ইমেইল হলেই Gmail ওয়েবসাইটে যাবে, অ্যাপ না থাকলেও ব্রাউজারে খুলবে
+  if(name.includes('gmail') || name.includes('email') || name.includes('mail') || c.type==='google' || c.type==='yahoo' || isRealEmail){
+    if(link.includes('@yahoo.')){
+      return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(link)}&subject=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
+    }
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(link)}&su=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
+  }
+  // 2. WhatsApp
+  if(name.includes('whatsapp') || name.includes('whats')){
+    let num = link.replace(/[^0-9+]/g,'').replace(/^\+/,'');
+    if(num.startsWith('0')) num = '880' + num.slice(1);
+    return `https://wa.me/${num}?text=${encodeURIComponent('Assalamu Alaikum,')}`;
+  }
+  // 3. Telegram
+  if(name.includes('telegram')){
+    let u = link.replace('https://t.me/','').replace('@','').replace('/','');
+    return `https://t.me/${u}`;
+  }
+  // 4. Call
+  if(name.includes('call') || name.includes('phone') || name.includes('mobile') || /^[+0-9 ]+$/.test(link)){
+    return `tel:${link.replace(/[^0-9+]/g,'')}`;
+  }
+  // 5. লিংক দেওয়া থাকলে সরাসরি ওই লিংক - অ্যাপ থাকলে অ্যাপে, না থাকলে ব্রাউজারে খুলবে
+  if(link.startsWith('http')) return link;
+  // 6. @username হলে নাম দিয়ে লিংক বানাও, Gmail এ পাঠাবে না
+  if(name.includes('facebook')) return `https://facebook.com/${link.replace('@','')}`;
+  if(name.includes('instagram')) return `https://instagram.com/${link.replace('@','')}`;
+  if(name.includes('tiktok')) return `https://tiktok.com/@${link.replace('@','')}`;
+  if(name.includes('youtube')) return `https://youtube.com/@${link.replace('@','')}`;
+  if(name.includes('github')) return `https://github.com/${link.replace('@','')}`;
+  if(name.includes('linkedin')) return `https://linkedin.com/in/${link.replace('@','')}`;
+  if(name.includes('x') || name.includes('twitter')) return `https://x.com/${link.replace('@','')}`;
+  return link;
+}
+function renderContactsAll(contacts){
+  document.getElementById('contacts').innerHTML = contacts.map(c=>{
+    return `<a class="min-btn" href="${getContactLink(c)}" target="_blank" rel="noopener">${c.name}</a>`;
+  }).join('');
+}
 let data = JSON.parse(localStorage.getItem('portfolioData') || '{}');
 if(data.cover) document.getElementById('coverImg').src = data.cover;
 if(data.profile) document.getElementById('profileImg').src = data.profile;
@@ -105,12 +156,7 @@ if(data.skills){
   document.getElementById('skills').innerHTML = data.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
 }
 if(data.contacts){
-  document.getElementById('contacts').innerHTML = data.contacts.map(c=>{
-    let link = c.link;
-    if(c.type==='google') link = 'mailto:'+c.link;
-    if(c.type==='yahoo') link = 'mailto:'+c.link;
-    return `<a class="min-btn" href="${link}" target="_blank">${c.name}</a>`;
-  }).join('');
+  renderContactsAll(data.contacts);
 }
 </script>
 <script>
@@ -152,12 +198,7 @@ onValue(ref(db, 'portfolio'), (snapshot) => {
   if(d.success) document.getElementById('success').innerText = d.success;
   if(d.skills) document.getElementById('skills').innerHTML = d.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
   if(d.contacts){
-    document.getElementById('contacts').innerHTML = d.contacts.map(c=>{
-      let link = c.link;
-      if(c.type==='google') link = 'mailto:'+c.link;
-      if(c.type==='yahoo') link = 'mailto:'+c.link;
-      return `<a class="min-btn" href="${link}" target="_blank">${c.name}</a>`;
-    }).join('');
+    renderContactsAll(d.contacts);
   }
 });
 </script>
@@ -166,31 +207,6 @@ onValue(ref(db, 'portfolio'), (snapshot) => {
 import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 const db2 = getDatabase(getApps().length ? getApp() : null);
-function smartLink(c){
-  let name = (c.name||'').toLowerCase();
-  let link = (c.link||'').trim();
-  if(c.type==='google' || c.type==='yahoo' || link.includes('@')){
-    return `mailto:${link}?subject=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
-  }
-  if(name.includes('whatsapp') || name.includes('whats')){
-    let num = link.replace(/[^0-9+]/g,'').replace(/^\+/,'');
-    if(num.startsWith('0')) num = '880' + num.slice(1);
-    return `https://wa.me/${num}?text=${encodeURIComponent('Assalamu Alaikum,')}`;
-  }
-  if(name.includes('telegram')){
-    let u = link.replace('https://t.me/','').replace('@','');
-    return `https://t.me/${u}`;
-  }
-  if(name.includes('call') || name.includes('phone') || name.includes('mobile') || /^[+0-9 ]+$/.test(link)){
-    return `tel:${link.replace(/[^0-9+]/g,'')}`;
-  }
-  if(link.startsWith('http')) return link;
-  if(name.includes('facebook')) return `https://facebook.com/${link}`;
-  if(name.includes('instagram')) return `https://instagram.com/${link.replace('@','')}`;
-  if(name.includes('tiktok')) return `https://tiktok.com/@${link.replace('@','')}`;
-  return link;
-}
-// ADDED - Certificate Gallery + Image Link - আগের renderCerts এর বদলে এটা চলবে
 function renderCerts(text){
   const box = document.getElementById('certificates');
   if(!text){ box.innerHTML=''; return; }
@@ -202,20 +218,15 @@ function renderCerts(text){
     return `<div class="cert-card"><b>${title}</b><span>${desc}</span>${img ? `<img src="${img}" alt="${title}" loading="lazy">` : ''}</div>`;
   }).join('');
 }
-function renderContactsSmart(contacts){
-  document.getElementById('contacts').innerHTML = contacts.map(c=>{
-    return `<a class="min-btn" href="${smartLink(c)}">${c.name}</a>`;
-  }).join('');
-}
 try{
   let d = JSON.parse(localStorage.getItem('portfolioData')||'{}');
   if(d.certificates) renderCerts(d.certificates);
-  if(d.contacts) renderContactsSmart(d.contacts);
+  if(d.contacts) renderContactsAll(d.contacts);
 }catch(e){}
 onValue(ref(db2,'portfolio'), (snap)=>{
   const d = snap.val(); if(!d) return;
   if(d.certificates) renderCerts(d.certificates);
-  if(d.contacts) renderContactsSmart(d.contacts);
+  if(d.contacts) renderContactsAll(d.contacts);
 });
 </script>
 <script type="module">
