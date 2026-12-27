@@ -1,264 +1,1507 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<title>Barkat Ali Sajeeb | Founder of APK Galaxy</title>
-<meta name="description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy. বরকত আলী সজীব - Android & iOS App Developer, APK Expert.">
-<meta name="author" content="Barkat Ali Sajeeb">
-<meta name="robots" content="index, follow">
-<meta name="keywords" content="Barkat Ali Sajeeb, Borkot Ali Sojib, Borkot Ali Sajib, Borkot Ali Sazib, Borkot Ali Sajeeb, Barkat Ali Sajib, Barkat Ali Sojib, Barkat Ali Sajeb, Barket Ali Sajeeb, Barkot Ali Sajeeb, Barakat Ali Sajeeb, Borkat Ali Sajeeb, Barkat Sajeeb, Barkat Ali, Barkat Ali Sajeeb Developer, Barkat Ali Sajeeb APK Galaxy, বরকত আলী সজীব, বরকত আলি সজিব, বরকত আলী সজীপ, বরকত আলি সজিপ, বরকত আলী সজিপ, বরকত, আলী, সজীব, সজিপ, সজিব, বারকাত আলী সজীব, বরকাত আলি সজিব, বরকত আলী সজীব ডেভেলপার, বরকত সজীব, আলী সজীব, APK Galaxy, APK Galaxy Developer, Barkat APK Galaxy, বরকত আলী সজীব APK Galaxy">
-<meta property="og:title" content="Barkat Ali Sajeeb | Founder of APK Galaxy">
-<meta property="og:description" content="Barkat Ali Sajeeb | App Developer | Founder of APK Galaxy. বরকত আলী সজীব - Android & iOS App Developer.">
-<meta property="og:image" content="https://i.postimg.cc/wvBLg0cX/846e03e1bc9afb22427f887b9460d7e0c49a9f5c219a81d7646d8dff8c5e9c5b.webp">
-<meta property="og:url" content="https://barkatalisajeeb.github.io/">
-<meta property="og:type" content="website">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff}
-.cover{width:100%;height:220px;object-fit:cover;background:#222;display:block}
-.profile-wrap{text-align:center;margin-top:-65px}
-.profile{width:130px;height:130px;border-radius:50%;border:4px solid #000;object-fit:cover;background:#333}
-.name{font-size:32px;font-weight:900;color:#fff;margin-top:10px}
-.bio{font-size:16px;color:#ddd;margin-top:6px;white-space:pre-wrap}
-.container{max-width:650px;margin:20px auto;padding:0 16px 40px}
-.section-title{font-size:20px;font-weight:700;color:#fff;margin:28px 0 8px}
-.article{font-size:15px;font-weight:400;color:#ccc;line-height:1.6;white-space:pre-wrap}
-.skill-list{display:flex;flex-wrap:wrap;gap:8px}
-.skill{border:1px solid #555;border-radius:20px;padding:6px 14px;font-size:14px;color:#ddd}
-.contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.min-btn{
-  background:transparent !important;
-  background-color:transparent !important;
-  border:1px solid #fff;
-  color:#fff;
-  padding:9px 18px;
-  border-radius:30px;
-  font-size:14px;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-block;
-}
-.min-btn:active{opacity:0.6}
-#secureOverlay{position:fixed;inset:0;background:#000;z-index:99999;display:none}
-body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
-img{ -webkit-user-drag:none; pointer-events:none; }
-/* ADDED - Certificate */
-.cert-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.cert-card{border:1px solid #444;border-radius:12px;padding:14px;background:#111}
-.cert-card b{font-size:16px;color:#fff;display:block;margin-bottom:4px}
-.cert-card span{font-size:14px;color:#ccc;line-height:1.5;white-space:pre-wrap}
-/* ADDED - Certificate Gallery Swipe - আগেরটা মুছা হয় নাই, এটা override করবে */
-.cert-list{
-  flex-direction:row !important;
-  overflow-x:auto !important;
-  scroll-snap-type:x mandatory !important;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  padding-bottom:6px;
-  gap:12px !important;
-}
-.cert-list::-webkit-scrollbar{display:none}
-.cert-card{
-  flex:0 0 auto !important;
-  scroll-snap-align:start;
-  max-width:85vw;
-  width:auto;
-}
-.cert-card img{
-  width:auto !important;
-  height:auto !important;
-  max-width:100% !important;
-  max-height:60vh;
-  object-fit:contain !important;
-  display:block;
-  margin-top:10px;
-  border-radius:10px;
-}
-.cert-swipe-hint{font-size:12px;color:#888;margin-top:6px}
+<meta name="theme-color" content="#07142e">
+<title>Learn With Barkat</title>
 
-/* ===== ONLY ADDED FOR PC / LAPTOP FULL SCREEN - ফোনে কোনো পরিবর্তন হবে না ===== */
-@media (min-width: 768px){
-  .cover{height:340px}
-  .profile-wrap{margin-top:-80px}
-  .profile{width:160px;height:160px}
-  .name{font-size:40px}
-  .bio{font-size:18px}
-  .container{max-width:1000px;padding:0 32px 50px}
-  .section-title{font-size:24px;margin:36px 0 12px}
-  .article{font-size:17px;line-height:1.7}
-  .skill{font-size:15px;padding:8px 16px}
-  .min-btn{padding:11px 22px;font-size:15px}
-  .cert-card{max-width:480px;min-width:400px}
-  .cert-card img{max-height:420px}
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+ --bg:#07142e;
+ --panel:#101f40;
+ --panel2:#142951;
+ --text:#f3f7ff;
+ --muted:#9baecc;
+ --blue:#00c8ff;
+ --pink:#ff36cb;
+ --gold:#ffc857;
+ --border:rgba(0,200,255,.25);
+ --shadow:0 0 18px rgba(0,200,255,.15);
 }
-@media (min-width: 1200px){
-  .container{max-width:1100px}
-  .cover{height:380px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
+ padding-bottom:85px;
+}
+body.light{
+ --bg:#f1f5ff;
+ --panel:#fff;
+ --panel2:#e6edff;
+ --text:#14213b;
+ --muted:#65738b;
+ --border:#b8c9ec;
+ --shadow:0 3px 16px #aabbdc;
+}
+body.dark{
+ --bg:#101114;
+ --panel:#1c1e25;
+ --panel2:#292c36;
+ --text:#f4f4f4;
+ --muted:#a6a8b0;
+ --border:#454955;
+ --shadow:0 0 15px #000;
+}
+button,input{
+ font:inherit;
+}
+button{
+ cursor:pointer;
+}
+#app{
+ max-width:650px;
+ min-height:100vh;
+ margin:auto;
+ padding:14px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 3px 18px;
+}
+.logo{
+ font-size:19px;
+ font-weight:900;
+ color:var(--blue);
+ text-shadow:0 0 12px var(--blue);
+}
+.status{
+ font-size:11px;
+ color:var(--muted);
+}
+.banner{
+ width:100%;
+ min-height:90px;
+ height:auto;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:linear-gradient(120deg,#142b55,#07142e);
+ overflow:hidden;
+ margin-bottom:25px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.banner img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.banner span{
+ color:#8da8d6;
+ font-size:12px;
+}
+.page{display:none;animation:fade .25s}
+.page.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{font-size:23px;margin:10px 0 20px}
+h3{font-size:16px}
+.subtitle{color:var(--muted);font-size:13px}
+.home-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin:25px 0;
+}
+.neon-btn{
+ min-height:115px;
+ border:1px solid var(--blue);
+ border-radius:17px;
+ background:linear-gradient(145deg,#102b56,#0a1834);
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ box-shadow:0 0 12px rgba(0,200,255,.25),
+ inset 0 0 15px rgba(0,200,255,.07);
+ text-shadow:0 0 8px var(--blue);
+ transition:.2s;
+}
+.neon-btn:active{transform:scale(.96)}
+.neon-btn:nth-child(2){border-color:var(--pink);text-shadow:0 0 8px var(--pink)}
+.neon-btn:nth-child(3){border-color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.neon-btn:nth-child(4){border-color:#9d77ff;text-shadow:0 0 8px #9d77ff}
+.neon-btn small{display:block;font-size:11px;color:#a9c3e8;margin-top:10px}
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:650px;
+ height:70px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:var(--panel);
+ border-top:1px solid var(--border);
+ z-index:10;
+}
+.nav-btn{
+ background:none;
+ border:0;
+ color:var(--muted);
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ align-items:center;
+ font-size:12px;
+}
+.nav-btn.active{color:var(--blue);text-shadow:0 0 10px var(--blue)}
+.nav-btn span{font-size:20px}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:15px;
+ margin:12px 0;
+ box-shadow:var(--shadow);
+}
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:35px 10px;
+ font-size:13px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px;
+}
+th,td{
+ border:1px solid var(--border);
+ padding:11px 7px;
+ text-align:left;
+ vertical-align:top;
+ overflow-wrap:anywhere;
+}
+th{color:var(--blue);background:var(--panel2)}
+.word-table{overflow-x:auto}
+.word-table table{min-width:440px}
+.pill{
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:20px;
+ background:var(--panel2);
+ color:var(--blue);
+ font-size:11px;
+ margin:3px;
+}
+.structure{
+ color:var(--blue);
+ font-size:13px;
+ font-weight:bold;
+}
+.english{
+ font-size:17px;
+ font-weight:bold;
+ margin:10px 0;
+}
+.bangla{color:var(--muted);font-size:14px}
+.week-tabs{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:5px 0 12px;
+}
+.week-btn{
+ white-space:nowrap;
+ padding:10px 15px;
+ background:var(--panel);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:20px;
+}
+.week-btn.active{border-color:var(--blue);color:var(--blue)}
+.day-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px;
+ border-radius:12px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ margin:9px 0;
+}
+.day-row button,.action-btn{
+ border:1px solid var(--blue);
+ color:var(--blue);
+ background:transparent;
+ border-radius:9px;
+ padding:9px 13px;
+}
+.day-row.locked{opacity:.45}
+.primary{
+ background:var(--blue);
+ color:#07142e;
+ border:0;
+ padding:12px 18px;
+ border-radius:10px;
+ font-weight:bold;
+}
+.task{
+ padding:12px;
+ background:var(--panel2);
+ border-radius:10px;
+ margin:10px 0;
+}
+.task input{
+ width:100%;
+ margin-top:8px;
+ padding:10px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:var(--bg);
+ color:var(--text);
+}
+.hidden-answers{display:none}
+.medals{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.medal{
+ text-align:center;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:14px 5px;
+}
+.medal-icon{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ margin:auto auto 9px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:28px;
+ background:linear-gradient(145deg,#ffd56a,#bd7814);
+ color:#241500;
+ box-shadow:0 0 18px #ffc857;
+}
+.medal.locked .medal-icon{
+ background:#383d4b;
+ color:#858b99;
+ box-shadow:none;
+ filter:grayscale(1);
+}
+.medal small{font-size:10px;color:var(--muted)}
+.profile-name{
+ font-size:24px;
+ font-weight:bold;
+ color:var(--blue);
+}
+input[type=text]{
+ width:100%;
+ padding:12px;
+ border-radius:9px;
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:var(--text);
+}
+.settings-btn{
+ width:100%;
+ text-align:left;
+ padding:15px;
+ background:var(--panel);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:6px 0;
+}
+.theme-options{display:flex;gap:8px}
+.theme-options button{flex:1}
+select{
+ padding:9px;
+ border-radius:8px;
+ background:var(--panel2);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+.question{
+ padding:14px;
+ border-radius:12px;
+ background:var(--panel);
+ margin:12px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:11px;
+ margin:7px 0;
+ border-radius:8px;
+ background:var(--panel2);
+ color:var(--text);
+ border:1px solid var(--border);
+}
+.option.selected{border-color:var(--blue);color:var(--blue)}
+#toast{
+ position:fixed;
+ bottom:85px;
+ left:50%;
+ transform:translateX(-50%);
+ background:var(--panel2);
+ color:var(--text);
+ border:1px solid var(--blue);
+ padding:12px 18px;
+ border-radius:10px;
+ display:none;
+ z-index:30;
+ max-width:90%;
+}
+
+@media(max-width:380px){
+ .neon-btn{font-size:14px;min-height:100px}
+ h2{font-size:20px}
 }
 </style>
 </head>
+
 <body>
-<div id="secureOverlay"></div>
-<img id="coverImg" class="cover" src="https://i.postimg.cc/jqMNs9Sy/file-0000000071508211abed28106527829d.png">
-<div class="profile-wrap">
-  <img id="profileImg" class="profile" src="https://i.postimg.cc/MTzP8R3t/file-0000000011e081f4a52ae0e12b93eb8c.png">
-  <div id="name" class="name">Barkat Ali Sajeeb</div>
-  <div id="bio" class="bio">༺❀༻লা ইলাহা ইল্লাল্লাহু মুহাম্মাদুর রাসূলুল্লাহ ﷺ ༺❀༻</div>
+<div id="app">
+
+<header>
+ <div class="logo">LEARN WITH BARKAT</div>
+ <div class="status" id="connection">Connecting...</div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+ <div class="banner" id="homeBanner">
+  <script>
+  atOptions = {
+    'key' : 'f5887624fc917bf5a71412361295daf7',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+  </script>
+  <script data-cfasync="false" src="https://bellnewyork.org/22/f5887624fc917bf5a71412361295daf7"></script>
+ </div>
+
+ <h2>Start Learning</h2>
+ <p class="subtitle">Learn English. Improve Every Day.</p>
+
+ <div class="home-buttons">
+  <button class="neon-btn" onclick="navigate('vocabulary')">
+   Vocabulary Lab
+   <small>Words • Synonyms • Antonyms</small>
+  </button>
+
+  <button class="neon-btn" onclick="navigate('sentences')">
+   Sentence Lab
+   <small>Learn Sentence Structures</small>
+  </button>
+
+  <button class="neon-btn" onclick="navigate('lesson')">
+   Lesson
+   <small>Daily Learning Program</small>
+  </button>
+
+  <button class="neon-btn" onclick="navigate('tricks')">
+   Hidden Trick
+   <small>Smart English Learning</small>
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>Your Learning Progress</h3>
+  <div id="homeProgress" class="subtitle">Loading progress...</div>
+ </div>
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocabulary" class="page">
+ <h2>Vocabulary Lab</h2>
+ <p class="subtitle">Expand your English vocabulary.</p>
+ <div class="word-table card">
+  <table>
+   <thead>
+    <tr>
+     <th>Word</th>
+     <th>Synonym</th>
+     <th>Antonym</th>
+    </tr>
+   </thead>
+   <tbody id="vocabularyList">
+   </tbody>
+  </table>
+  <div id="vocabularyEmpty" class="empty">
+   No vocabulary available yet.
+  </div>
+ </div>
+</section>
+
+<!-- SENTENCES -->
+<section id="sentences" class="page">
+ <h2>Sentence Lab</h2>
+ <p class="subtitle">Start simple. Build confidence.</p>
+ <div id="sentenceList"></div>
+ <div id="sentenceEmpty" class="empty">
+  No sentences available yet.
+ </div>
+</section>
+
+<!-- LESSON -->
+<section id="lesson" class="page">
+ <h2>Weekly Lessons</h2>
+ <p class="subtitle">Complete each day to unlock the next lesson.</p>
+ <div id="weekTabs" class="week-tabs"></div>
+ <div id="dayList"></div>
+</section>
+
+<!-- DAY DETAIL -->
+<section id="dayDetail" class="page">
+ <button class="action-btn" onclick="navigate('lesson')">← Back</button>
+ <h2 id="dayTitle">Daily Lesson</h2>
+ <div id="dayContent"></div>
+</section>
+
+<!-- HIDDEN TRICKS -->
+<section id="tricks" class="page">
+ <h2>Hidden Tricks</h2>
+ <p class="subtitle">Smart ways to learn English.</p>
+ <div id="trickList"></div>
+ <div id="trickEmpty" class="empty">No tricks available yet.</div>
+</section>
+
+<!-- ANALYSIS -->
+<section id="analysis" class="page">
+ <h2>Your Analysis</h2>
+
+ <div class="card">
+  <h3>Learning Statistics</h3>
+  <div id="stats"></div>
+ </div>
+
+ <div class="card">
+  <h3>Learning History</h3>
+  <canvas id="progressChart"></canvas>
+ </div>
+
+ <div class="card">
+  <h3>Your Badges</h3>
+  <div class="medals" id="analysisBadges"></div>
+ </div>
+
+ <div class="card">
+  <h3>Leaderboard</h3>
+  <p class="subtitle">Based on real learning activity.</p>
+  <div id="leaderboard"></div>
+  <p class="subtitle" id="myRank"></p>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <h2>My Profile</h2>
+ <div class="card">
+  <div class="profile-name" id="profileName">Student</div>
+  <p class="subtitle" id="profilePoints">0 Points</p>
+  <div class="medals" id="profileBadges"></div>
+ </div>
+
+ <div class="card">
+  <h3>Profile Settings</h3>
+  <input id="nameInput" type="text" placeholder="Enter your name">
+  <br><br>
+  <button class="primary" onclick="saveName()">Save Name</button>
+ </div>
+
+ <button class="settings-btn" onclick="showAbout()">About App</button>
+
+ <div class="card">
+  <h3>Choose Theme</h3>
+  <div class="theme-options">
+   <button class="action-btn" onclick="setTheme('light')">Light</button>
+   <button class="action-btn" onclick="setTheme('dark')">Dark</button>
+   <button class="action-btn" onclick="setTheme('deep')">Deep Blue</button>
+  </div>
+ </div>
+
+ <button class="settings-btn" onclick="inviteFriend()">Invite Friend</button>
+ <button class="settings-btn" onclick="showHelp()">Help & Contact</button>
+
+ <div id="aboutContent"></div>
+ <div id="helpContent"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+ <button class="action-btn" onclick="navigate('lesson')">← Back</button>
+ <h2>Weekly MCQ Challenge</h2>
+ <p class="subtitle">Test what you have learned.</p>
+ <div id="quizContent"></div>
+</section>
+
 </div>
-<div class="container">
-  <div class="section-title">About</div>
-  <div id="about" class="article">About লেখা এখানে আসবে</div>
-  <div class="section-title">Skill</div>
-  <div id="skills" class="skill-list"></div>
-  <div class="section-title">Success</div>
-  <div id="success" class="article">Success লেখা এখানে আসবে</div>
-  <!-- ADDED - Certificate Section -->
-  <div class="section-title">Certificate</div>
-  <div id="certificates" class="cert-list"></div>
-  <!-- ADDED - Swipe Hint -->
-  <div class="cert-swipe-hint"></div>
-  <div class="section-title">Contact</div>
-  <div id="contacts" class="contacts"></div>
-</div>
+
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="navigate('home')">
+  <span>⌂</span>Home
+ </button>
+ <button class="nav-btn" data-page="analysis" onclick="navigate('analysis')">
+  <span>▥</span>Analysis
+ </button>
+ <button class="nav-btn" data-page="profile" onclick="navigate('profile')">
+  <span>♙</span>Profile
+ </button>
+</nav>
+
+<div id="toast"></div>
+
 <script>
-// FIXED - একটাই smartLink, সব জায়গায় এটাই চলবে। @username কে আর Gmail ভাববে না
-function getContactLink(c){
-  let name = (c.name||'').toLowerCase();
-  let link = (c.link||'').trim();
-  let isRealEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(link);
-  if(name.includes('gmail') || name.includes('email') || name.includes('mail') || c.type==='google' || c.type==='yahoo' || isRealEmail){
-    if(link.includes('@yahoo.')){
-      return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(link)}&subject=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
-    }
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(link)}&su=${encodeURIComponent('Hello Barkat Ali Sajeeb')}&body=${encodeURIComponent('Assalamu Alaikum,')}`;
-  }
-  if(name.includes('whatsapp') || name.includes('whats')){
-    let num = link.replace(/[^0-9+]/g,'').replace(/^\+/,'');
-    if(num.startsWith('0')) num = '880' + num.slice(1);
-    return `https://wa.me/${num}?text=${encodeURIComponent('Assalamu Alaikum,')}`;
-  }
-  if(name.includes('telegram')){
-    let u = link.replace('https://t.me/','').replace('@','').replace('/','');
-    return `https://t.me/${u}`;
-  }
-  if(name.includes('call') || name.includes('phone') || name.includes('mobile') || /^[+0-9 ]+$/.test(link)){
-    return `tel:${link.replace(/[^0-9+]/g,'')}`;
-  }
-  if(link.startsWith('http')) return link;
-  if(name.includes('facebook')) return `https://facebook.com/${link.replace('@','')}`;
-  if(name.includes('instagram')) return `https://instagram.com/${link.replace('@','')}`;
-  if(name.includes('tiktok')) return `https://tiktok.com/@${link.replace('@','')}`;
-  if(name.includes('youtube')) return `https://youtube.com/@${link.replace('@','')}`;
-  if(name.includes('github')) return `https://github.com/${link.replace('@','')}`;
-  if(name.includes('linkedin')) return `https://linkedin.com/in/${link.replace('@','')}`;
-  if(name.includes('x') || name.includes('twitter')) return `https://x.com/${link.replace('@','')}`;
-  return link;
-}
-function renderContactsAll(contacts){
-  document.getElementById('contacts').innerHTML = contacts.map(c=>{
-    return `<a class="min-btn" href="${getContactLink(c)}" target="_blank" rel="noopener">${c.name}</a>`;
-  }).join('');
-}
-let data = JSON.parse(localStorage.getItem('portfolioData') || '{}');
-if(data.cover) document.getElementById('coverImg').src = data.cover;
-if(data.profile) document.getElementById('profileImg').src = data.profile;
-if(data.name) document.getElementById('name').innerText = data.name;
-if(data.bio) document.getElementById('bio').innerText = data.bio;
-if(data.about) document.getElementById('about').value=old.about;
-if(data.about) document.getElementById('about').innerText = data.about;
-if(data.success) document.getElementById('success').innerText = data.success;
-if(data.skills){
-  document.getElementById('skills').innerHTML = data.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
-}
-if(data.contacts){
-  renderContactsAll(data.contacts);
-}
-</script>
-<script>
-const overlay = document.getElementById('secureOverlay');
-function blackScreen(){ overlay.style.display='block'; setTimeout(()=>{ overlay.style.display='none'; }, 1200); }
-document.addEventListener('keyup', (e) => {
-  if(e.key === 'PrintScreen' || e.key === 'PrtSc'){ blackScreen(); navigator.clipboard.writeText(''); }
-});
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('copy', e => e.preventDefault());
-document.addEventListener('cut', e => e.preventDefault());
-document.addEventListener('visibilitychange', () => { if(document.hidden) overlay.style.display='block'; else overlay.style.display='none'; });
-window.addEventListener('blur', () => { overlay.style.display='block'; });
-window.addEventListener('focus', () => { overlay.style.display='none'; });
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+/* =====================================
+   1. FIREBASE CONFIGURATION
+   নিজের Firebase Project-এর তথ্য বসাও
+===================================== */
+
 const firebaseConfig = {
-  apiKey: "AIzaSyB1Bh3T7RRcKk9cxw3WS4Wy5Hp-1dBB3GE",
-  authDomain: "about-me-1add4.firebaseapp.com",
-  databaseURL: "https://about-me-1add4-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "about-me-1add4",
-  storageBucket: "about-me-1add4.firebasestorage.app",
-  messagingSenderId: "1086567380189",
-  appId: "1:1086567380189:web:d65d896c5fcc0267c9d734",
-  measurementId: "G-V78L0DNLVF"
+  apiKey: "AIzaSyAO4O_3dxs_gPVD7gvnLT_Pj1eR9Baq8FA",
+  authDomain: "lingua-with-barkat.firebaseapp.com",
+  databaseURL: "https://lingua-with-barkat-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "lingua-with-barkat",
+  storageBucket: "lingua-with-barkat.firebasestorage.app",
+  messagingSenderId: "910002795406",
+  appId: "1:910002795406:web:ef8d2230087065a06beadf",
+  measurementId: "G-JL5S3CPRMY"
+
 };
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-onValue(ref(db, 'portfolio'), (snapshot) => {
-  const d = snapshot.val();
-  if(!d) return;
-  if(d.cover) document.getElementById('coverImg').src = d.cover;
-  if(d.profile) document.getElementById('profileImg').src = d.profile;
-  if(d.name) document.getElementById('name').innerText = d.name;
-  if(d.bio) document.getElementById('bio').innerText = d.bio;
-  if(d.about) document.getElementById('about').innerText = d.about;
-  if(d.success) document.getElementById('success').innerText = d.success;
-  if(d.skills) document.getElementById('skills').innerHTML = d.skills.split(',').map(s=>`<div class="skill">${s.trim()}</div>`).join('');
-  if(d.contacts){
-    renderContactsAll(d.contacts);
+
+/* =====================================
+   2. GLOBAL VARIABLES
+===================================== */
+
+let db;
+let auth;
+let uid = null;
+let currentWeek = 1;
+let currentDay = 1;
+let currentQuiz = [];
+let quizAnswers = {};
+let quizSubmitted = false;
+let userData = {};
+let contentData = {};
+let chart = null;
+let currentDayData = null;
+let dayTaskAnswers = {};
+let selectedQuizWeek = 1;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function toast(message){
+ $('toast').textContent = message;
+ $('toast').style.display = 'block';
+ setTimeout(()=> $('toast').style.display='none',2500);
+}
+
+function keyNumber(value){
+ return Number(String(value).replace(/\D/g,'')) || 0;
+}
+
+function getArray(value){
+ if(Array.isArray(value)) return value;
+ if(value && typeof value==='object') return Object.values(value);
+ return [];
+}
+
+/* =====================================
+   3. FIREBASE INITIALIZATION
+===================================== */
+
+async function initialize(){
+
+ try{
+  if(firebaseConfig.apiKey === "YOUR_API_KEY"){
+   throw new Error("Firebase configuration is missing.");
   }
-});
-</script>
-<!-- ADDED - Smart Contact + Certificate - আগের কোডে হাত দেওয়া হয় নাই -->
-<script type="module">
-import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-const db2 = getDatabase(getApps().length ? getApp() : null);
-function renderCerts(text){
-  const box = document.getElementById('certificates');
-  if(!text){ box.innerHTML=''; return; }
-  box.innerHTML = text.split('\n').filter(l=>l.trim()).map(line=>{
-    let parts = line.split('|');
-    let title = (parts[0]||'').trim();
-    let desc = (parts[1]||'').trim();
-    let img = (parts[2]||'').trim();
-    return `<div class="cert-card"><b>${title}</b><span>${desc}</span>${img ? `<img src="${img}" alt="${title}" loading="lazy">` : ''}</div>`;
-  }).join('');
+
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.database();
+
+  auth.onAuthStateChanged(async user=>{
+   if(!user){
+    try{
+     await auth.signInAnonymously();
+    }catch(e){
+     console.error(e);
+     toast("Authentication failed.");
+    }
+    return;
+   }
+
+   uid = user.uid;
+   loadUser();
+   startRealtimeListeners();
+   
+   $('connection').textContent='● Connected';
+  });
+
+  db.ref('.info/connected').on('value',snap=>{
+   $('connection').textContent =
+    snap.val() ? '● Connected' : '● Offline';
+  });
+
+ }catch(error){
+  console.error(error);
+ }
 }
-try{
-  let d = JSON.parse(localStorage.getItem('portfolioData')||'{}');
-  if(d.certificates) renderCerts(d.certificates);
-  if(d.contacts) renderContactsAll(d.contacts);
-}catch(e){}
-onValue(ref(db2,'portfolio'), (snap)=>{
-  const d = snap.val(); if(!d) return;
-  if(d.certificates) renderCerts(d.certificates);
-  if(d.contacts) renderContactsAll(d.contacts);
-});
-</script>
-<script type="module">
-import { getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-const db3 = getDatabase(getApps().length ? getApp() : null);
-const today = new Date().toISOString().slice(0,10);
-if(!sessionStorage.getItem('counted')){
-  sessionStorage.setItem('counted','1');
-  get(ref(db3,'visitors')).then(s=>{
-    const v = s.val() || {total:0, daily:{}};
-    const newTotal = (v.total||0)+1;
-    const newDaily = (v.daily && v.daily[today] || 0)+1;
-    update(ref(db3,'visitors'), { total:newTotal, [`daily/${today}`]: newDaily });
+
+/* =====================================
+   4. USER DATA
+===================================== */
+
+async function loadUser(){
+
+ const ref = db.ref('users/'+uid);
+ const snap = await ref.once('value');
+
+ if(!snap.exists()){
+  await ref.set({
+   profile:{
+    name:'Student',
+    joinedAt:Date.now(),
+    leaderboardOptIn:false
+   },
+   points:0,
+   completedDays:{},
+   history:{},
+   badges:{},
+   quizResults:{}
+  });
+ }
+
+ db.ref('users/'+uid).on('value',snap=>{
+  userData = snap.val() || {};
+  renderProfile();
+  renderProgress();
+  renderAnalysis();
+ });
+}
+
+/* =====================================
+   5. REALTIME CONTENT
+===================================== */
+
+function startRealtimeListeners(){
+
+ const paths=[
+  'content/vocabulary',
+  'content/sentences',
+  'content/lessons',
+  'content/tricks',
+  'content/settings'
+ ];
+
+ paths.forEach(path=>{
+  db.ref(path).on('value',snap=>{
+   const key=path.split('/').pop();
+   contentData[key]=snap.val() || {};
+   renderContent(key);
+  });
+ });
+
+ db.ref('users').on('value',snap=>{
+  renderLeaderboard(snap.val() || {});
+ });
+}
+
+function renderContent(type){
+
+ if(type==='vocabulary') renderVocabulary();
+ if(type==='sentences') renderSentences();
+ if(type==='lessons') renderLessons();
+ if(type==='tricks') renderTricks();
+ if(type==='settings') renderSettings();
+}
+
+/* =====================================
+   6. NAVIGATION
+===================================== */
+
+function navigate(page){
+
+ document.querySelectorAll('.page').forEach(el=>{
+  el.classList.remove('active');
+ });
+
+ const target=$(page);
+ if(!target) return;
+
+ target.classList.add('active');
+
+ document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.page===page);
+ });
+
+ const banner=$('homeBanner');
+ banner.style.display=page==='home'?'flex':'none';
+
+ if(page==='analysis') renderAnalysis();
+ if(page==='profile') renderProfile();
+ if(page==='lesson') renderLessons();
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =====================================
+   7. VOCABULARY LAB
+===================================== */
+
+function renderVocabulary(){
+
+ const list=$('vocabularyList');
+ const data=getArray(contentData.vocabulary);
+
+ list.innerHTML='';
+
+ $('vocabularyEmpty').style.display=data.length?'none':'block';
+
+ data.forEach(item=>{
+  if(item.active===false) return;
+
+  const synonyms=getArray(item.synonyms);
+  const antonyms=getArray(item.antonyms);
+
+  const row=document.createElement('tr');
+
+  row.innerHTML=`
+   <td><b>${escapeHTML(item.word)}</b></td>
+   <td>${synonyms.map(x=>escapeHTML(x)).join(', ')}</td>
+   <td>${antonyms.map(x=>escapeHTML(x)).join(', ')}</td>
+  `;
+
+  list.appendChild(row);
+ });
+}
+
+/* =====================================
+   8. SENTENCE LAB
+===================================== */
+
+function renderSentences(){
+
+ const container=$('sentenceList');
+ const data=getArray(contentData.sentences)
+  .filter(x=>x.active!==false)
+  .sort((a,b)=>(Number(a.level)||1)-(Number(b.level)||1));
+
+ container.innerHTML='';
+ $('sentenceEmpty').style.display=data.length?'none':'block';
+
+ data.forEach(item=>{
+  const div=document.createElement('div');
+  div.className='card';
+
+  div.innerHTML=`
+   <div class="structure">${escapeHTML(item.structure)}</div>
+   <div class="english">${escapeHTML(item.english)}</div>
+   <div class="bangla">বাংলা: ${escapeHTML(item.bangla)}</div>
+   <div class="subtitle">Level ${escapeHTML(item.level ?? 1)}</div>
+  `;
+
+  container.appendChild(div);
+ });
+}
+
+/* =====================================
+   9. WEEKLY LESSONS
+===================================== */
+
+function weekData(week){
+ return contentData.lessons?.['week'+week] || null;
+}
+
+function renderLessons(){
+
+ const weeks=Object.keys(contentData.lessons || {})
+  .filter(k=>/^week\d+$/i.test(k))
+  .sort((a,b)=>keyNumber(a)-keyNumber(b));
+
+ const tabs=$('weekTabs');
+ tabs.innerHTML='';
+
+ if(!weeks.length){
+  $('dayList').innerHTML='<div class="empty">No lessons available yet.</div>';
+  return;
+ }
+
+ weeks.forEach(key=>{
+  const week=keyNumber(key);
+  const btn=document.createElement('button');
+
+  btn.className='week-btn '+(currentWeek===week?'active':'');
+  btn.textContent='Week '+week;
+  btn.onclick=()=>{
+   currentWeek=week;
+   renderLessons();
+  };
+
+  tabs.appendChild(btn);
+ });
+
+ const week=weekData(currentWeek);
+ const days=week?.days || {};
+ const list=$('dayList');
+
+ list.innerHTML='';
+
+ const dayKeys=Object.keys(days)
+  .filter(k=>/^day\d+$/i.test(k))
+  .sort((a,b)=>keyNumber(a)-keyNumber(b));
+
+ if(!dayKeys.length){
+  list.innerHTML='<div class="empty">No days uploaded for this week.</div>';
+  return;
+ }
+
+ dayKeys.forEach(key=>{
+  const day=keyNumber(key);
+  const completed=isCompleted(currentWeek,day);
+  const unlocked=day===1 || isCompleted(currentWeek,day-1);
+
+  const div=document.createElement('div');
+  div.className='day-row '+(!unlocked?'locked':'');
+
+  div.innerHTML=`
+   <div>
+    <b>Day ${day}</b>
+    <div class="subtitle">
+     ${completed?'✓ Completed':unlocked?'Available':'🔒 Locked'}
+    </div>
+   </div>
+   <button ${!unlocked?'disabled':''}>
+    ${completed?'Review':'Open'}
+   </button>
+  `;
+
+  div.querySelector('button').onclick=()=>{
+   openDay(currentWeek,day);
+  };
+
+  list.appendChild(div);
+ });
+}
+
+function isCompleted(week,day){
+ return !!userData.completedDays?.['week'+week]?.['day'+day];
+}
+
+/* =====================================
+   10. DAY LESSON DETAILS
+===================================== */
+
+function openDay(week,day){
+
+ if(day>1 && !isCompleted(week,day-1)){
+  toast("Complete the previous day first.");
+  return;
+ }
+
+ const data=weekData(week)?.days?.['day'+day];
+
+ if(!data){
+  toast("Lesson unavailable.");
+  return;
+ }
+
+ currentWeek=week;
+ currentDay=day;
+ currentDayData=data;
+ dayTaskAnswers={};
+
+ $('dayTitle').textContent=`Week ${week} • Day ${day}`;
+
+ const story=data.story || {};
+ const firstStory=data.firstStory || {};
+ const sentences=getArray(data.americanSentences);
+ const vocabulary=getArray(data.vocabulary);
+ const tasks=getArray(data.tasks);
+
+ let html=`
+  <div class="card">
+   <h3>1. Today's Story</h3>
+   <div class="english">${escapeHTML(story.english)}</div>
+   <div class="bangla">${escapeHTML(story.bangla)}</div>
+  </div>
+
+  <div class="card">
+   <h3>2. American Sentences</h3>
+   ${sentences.map((s,i)=>`
+    <div class="task">
+     <b>${i+1}. ${escapeHTML(s.english)}</b>
+     <p class="bangla">${escapeHTML(s.bangla)}</p>
+    </div>
+   `).join('')}
+  </div>
+
+  <div class="card">
+   <h3>3. Another Story</h3>
+   <div class="english">${escapeHTML(firstStory.english)}</div>
+   <div class="bangla">${escapeHTML(firstStory.bangla)}</div>
+  </div>
+
+  <div class="card">
+   <h3>4. Synonyms / Antonyms</h3>
+   <div class="word-table">
+    <table>
+     <tr><th>Word</th><th>Synonym</th><th>Antonym</th></tr>
+     ${vocabulary.map(v=>`
+      <tr>
+       <td>${escapeHTML(v.word)}</td>
+       <td>${getArray(v.synonyms).map(escapeHTML).join(', ')}</td>
+       <td>${getArray(v.antonyms).map(escapeHTML).join(', ')}</td>
+      </tr>
+     `).join('')}
+    </table>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>5. Today's Tasks</h3>
+   <p class="subtitle">Translate these sentences into English.</p>
+   ${tasks.map((t,i)=>`
+    <div class="task">
+     <b>${i+1}. ${escapeHTML(t.bangla)}</b>
+     <input type="text" id="taskAnswer${i}" placeholder="Write in your notebook or practice here">
+    </div>
+   `).join('')}
+
+   <button class="action-btn" onclick="showAnswers()">Show</button>
+   <button class="action-btn" onclick="hideAnswers()">Hide</button>
+
+   <div id="answerBox" class="hidden-answers">
+    ${tasks.map((t,i)=>`
+     <div class="task">
+      <b>${i+1}. ${escapeHTML(t.english)}</b>
+     </div>
+    `).join('')}
+   </div>
+  </div>
+
+  <button class="primary" onclick="completeDay()">
+   ${isCompleted(week,day)?'Completed ✓':'Complete This Day'}
+  </button>
+ `;
+
+ $('dayContent').innerHTML=html;
+ navigate('dayDetail');
+}
+
+function showAnswers(){
+ $('answerBox').style.display='block';
+}
+
+function hideAnswers(){
+ $('answerBox').style.display='none';
+}
+
+async function completeDay(){
+
+ if(isCompleted(currentWeek,currentDay)){
+  toast("This day is already completed.");
+  return;
+ }
+
+ const ref=db.ref('users/'+uid+'/completedDays/week'+currentWeek+'/day'+currentDay);
+
+ await ref.set({
+  completed:true,
+  completedAt:Date.now()
+ });
+
+ const today=new Date();
+ const dateKey=today.toISOString().slice(0,10);
+
+ const updates={};
+
+ updates['users/'+uid+'/history/'+dateKey]={
+  date:dateKey,
+  minutes:20,
+  timestamp:Date.now()
+ };
+
+ updates['users/'+uid+'/lastActive']=Date.now();
+
+ await db.ref().update(updates);
+
+ await awardPoints(10);
+
+ await checkStreakBadge();
+
+ toast("Lesson completed! +10 Points");
+
+ navigate('lesson');
+}
+
+/* =====================================
+   11. POINTS & BADGES
+===================================== */
+
+async function awardPoints(points){
+
+ const ref=db.ref('users/'+uid);
+
+ await ref.transaction(user=>{
+  if(!user) return user;
+  user.points=(Number(user.points)||0)+points;
+  return user;
+ });
+}
+
+const BADGES=[
+ {id:'seven_days',name:'7 Days King',icon:'♛'},
+ {id:'word_master',name:'Word Master',icon:'📖'},
+ {id:'sentence_hero',name:'Sentence Hero',icon:'🔥'},
+ {id:'quiz_master',name:'Quiz Master',icon:'🏆'}
+];
+
+async function awardBadge(id){
+
+ await db.ref('users/'+uid+'/badges/'+id).set({
+  earned:true,
+  earnedAt:Date.now()
+ });
+}
+
+async function checkStreakBadge(){
+
+ const completed=userData.completedDays || {};
+ const count=Object.values(completed).reduce((total,week)=>{
+  return total+Object.keys(week || {}).length;
+ },0);
+
+ if(count>=7){
+  await awardBadge('seven_days');
+ }
+}
+
+function renderBadges(target){
+
+ const container=$(target);
+ if(!container) return;
+
+ container.innerHTML='';
+
+ BADGES.forEach(badge=>{
+  const earned=!!userData.badges?.[badge.id]?.earned;
+
+  const div=document.createElement('div');
+  div.className='medal '+(!earned?'locked':'');
+
+  div.innerHTML=`
+   <div class="medal-icon">${earned?badge.icon:'🔒'}</div>
+   <b>${escapeHTML(badge.name)}</b>
+   <br><small>${earned?'Unlocked':'Locked'}</small>
+  `;
+
+  container.appendChild(div);
+ });
+}
+
+/* =====================================
+   12. HIDDEN TRICKS
+===================================== */
+
+function renderTricks(){
+
+ const list=$('trickList');
+ const data=getArray(contentData.tricks);
+
+ list.innerHTML='';
+ $('trickEmpty').style.display=data.length?'none':'block';
+
+ data.forEach(item=>{
+  if(item.active===false) return;
+
+  const div=document.createElement('div');
+  div.className='card';
+
+  div.innerHTML=`
+   <h3>${escapeHTML(item.title)}</h3>
+   <div style="white-space:pre-wrap;line-height:1.8">
+    ${escapeHTML(item.description)}
+   </div>
+  `;
+
+  list.appendChild(div);
+ });
+}
+
+/* =====================================
+   13. MCQ EXAMINATION
+===================================== */
+
+async function startQuiz(week){
+
+ selectedQuizWeek=week;
+ quizAnswers={};
+ quizSubmitted=false;
+
+ const snap=await db.ref('content/quizzes/week'+week).once('value');
+ const data=getArray(snap.val());
+
+ if(!data.length){
+  toast("No quiz uploaded for this week.");
+  return;
+ }
+
+ currentQuiz=data;
+
+ let html=`
+  <div class="card">
+   <h3>Week ${week} Examination</h3>
+   <p class="subtitle">${data.length} Questions</p>
+  </div>
+ `;
+
+ data.forEach((q,i)=>{
+  html+=`
+   <div class="question">
+    <b>${i+1}. ${escapeHTML(q.question)}</b>
+    ${getArray(q.options).map((option,j)=>`
+     <button class="option"
+      id="q${i}o${j}"
+      onclick="selectAnswer(${i},${j})">
+      ${String.fromCharCode(65+j)}. ${escapeHTML(option)}
+     </button>
+    `).join('')}
+   </div>
+  `;
+ });
+
+ html+=`
+  <button class="primary" onclick="submitQuiz()">Submit Examination</button>
+  <button class="action-btn" onclick="navigate('lesson')">Skip for Now</button>
+ `;
+
+ $('quizContent').innerHTML=html;
+ navigate('quiz');
+}
+
+function selectAnswer(question,option){
+
+ if(quizSubmitted) return;
+
+ quizAnswers[question]=option;
+
+ getArray(currentQuiz[question].options).forEach((_,i)=>{
+  const el=$('q'+question+'o'+i);
+  if(el) el.classList.toggle('selected',i===option);
+ });
+}
+
+async function submitQuiz(){
+
+ if(quizSubmitted) return;
+
+ if(Object.keys(quizAnswers).length!==currentQuiz.length){
+  toast("Please answer all questions.");
+  return;
+ }
+
+ quizSubmitted=true;
+
+ let correct=0;
+
+ currentQuiz.forEach((q,i)=>{
+  if(Number(q.correctAnswer)===quizAnswers[i]) correct++;
+ });
+
+ const percentage=Math.round(correct/currentQuiz.length*100);
+ const points=Math.round((correct/currentQuiz.length)*100);
+
+ const result={
+  correct,
+  total:currentQuiz.length,
+  percentage,
+  points,
+  completedAt:Date.now()
+ };
+
+ const updates={};
+
+ updates['users/'+uid+'/quizResults/week'+selectedQuizWeek]=result;
+ updates['users/'+uid+'/lastActive']=Date.now();
+
+ await db.ref().update(updates);
+ await awardPoints(points);
+
+ if(percentage>=80){
+  await awardBadge('quiz_master');
+ }
+
+ $('quizContent').innerHTML=`
+  <div class="card" style="text-align:center">
+   <h2>Examination Result</h2>
+   <div style="font-size:45px;color:var(--blue)">${percentage}%</div>
+   <h3>${correct} / ${currentQuiz.length} Correct</h3>
+   <p>You earned ${points} points.</p>
+   <p class="subtitle">${percentage>=80?'Excellent performance!':'Keep practicing!'}</p>
+   <button class="primary" onclick="navigate('analysis')">View Analysis</button>
+  </div>
+ `;
+
+ toast("Examination completed!");
+}
+
+/* =====================================
+   14. ANALYSIS
+===================================== */
+
+function renderProgress(){
+
+ const completed=userData.completedDays || {};
+
+ let count=0;
+
+ Object.values(completed).forEach(week=>{
+  count+=Object.keys(week || {}).length;
+ });
+
+ $('homeProgress').textContent=
+  count+' Lessons Completed • '+(userData.points||0)+' Points';
+}
+
+function renderAnalysis(){
+
+ if(!uid) return;
+
+ const history=userData.history || {};
+ const entries=Object.values(history)
+  .sort((a,b)=>(a.timestamp||0)-(b.timestamp||0))
+  .slice(-7);
+
+ const totalMinutes=entries.reduce((s,x)=>s+(Number(x.minutes)||0),0);
+
+ $('stats').innerHTML=`
+  <p>⭐ Total Points: <b>${userData.points||0}</b></p>
+  <p>📚 Completed Days: <b>${
+   Object.values(userData.completedDays||{})
+   .reduce((s,w)=>s+Object.keys(w||{}).length,0)
+  }</b></p>
+  <p>⏱ Recorded Study Time: <b>${totalMinutes} Minutes</b></p>
+  <p>📅 Active Study Days: <b>${entries.length}</b></p>
+ `;
+
+ renderBadges('analysisBadges');
+
+ const ctx=$('progressChart');
+
+ if(chart) chart.destroy();
+
+ chart=new Chart(ctx,{
+  type:'line',
+  data:{
+   labels:entries.map(x=>x.date),
+   datasets:[{
+    label:'Study Minutes',
+    data:entries.map(x=>x.minutes||0),
+    borderColor:'#00c8ff',
+    backgroundColor:'rgba(0,200,255,.15)',
+    fill:true,
+    tension:.4
+   }]
+  },
+  options:{
+   responsive:true,
+   plugins:{legend:{labels:{color:'#9baecc'}}},
+   scales:{
+    x:{ticks:{color:'#9baecc'}},
+    y:{beginAtZero:true,ticks:{color:'#9baecc'}}
+   }
+  }
+ });
+}
+
+/* =====================================
+   15. REAL LEADERBOARD
+===================================== */
+
+function renderLeaderboard(users){
+
+ const list=Object.entries(users)
+  .map(([id,u])=>({
+   id,
+   name:u.profile?.name || 'Student',
+   points:Number(u.points)||0,
+   lastActive:Number(u.lastActive)||0,
+   optIn:u.profile?.leaderboardOptIn===true
+  }))
+  .filter(u=>u.optIn)
+  .sort((a,b)=>b.points-a.points);
+
+ $('leaderboard').innerHTML='';
+
+ list.slice(0,10).forEach((u,i)=>{
+  const div=document.createElement('div');
+  div.className='day-row';
+
+  div.innerHTML=`
+   <b>#${i+1} ${escapeHTML(u.name)}</b>
+   <span>${u.points} Points</span>
+  `;
+
+  $('leaderboard').appendChild(div);
+ });
+
+ const rank=list.findIndex(u=>u.id===uid);
+
+ $('myRank').textContent=rank<0?
+  'Enable leaderboard participation in your account settings to appear here.':
+  'Your Rank: #'+(rank+1);
+}
+
+/* =====================================
+   16. PROFILE & SETTINGS
+===================================== */
+
+function renderProfile(){
+
+ if(!uid) return;
+
+ const name=userData.profile?.name || 'Student';
+
+ $('profileName').textContent=name;
+ $('profilePoints').textContent=(userData.points||0)+' Points';
+ $('nameInput').value=name;
+
+ renderBadges('profileBadges');
+}
+
+async function saveName(){
+
+ const name=$('nameInput').value.trim();
+
+ if(name.length<2 || name.length>30){
+  toast("Name must contain 2–30 characters.");
+  return;
+ }
+
+ await db.ref('users/'+uid+'/profile/name').set(name);
+ toast("Name saved.");
+}
+
+function setTheme(theme){
+
+ document.body.classList.remove('light','dark');
+
+ if(theme==='light') document.body.classList.add('light');
+ if(theme==='dark') document.body.classList.add('dark');
+
+ localStorage.setItem('linguaTheme',theme);
+}
+
+function renderSettings(){
+
+ const settings=contentData.settings || {};
+
+ const banner=$('homeBanner');
+
+ if(settings.bannerUrl){
+  banner.innerHTML=`<img src="${escapeHTML(settings.bannerUrl)}" alt="Advertisement">`;
+ }
+}
+
+function showAbout(){
+
+ const text=contentData.settings?.about || '';
+
+ $('aboutContent').innerHTML=`
+  <div style="line-height:1.9;padding:12px">
+   <h3>About Learn With Barkat</h3>
+   ${escapeHTML(text).replace(/\n/g,'<br>')}
+  </div>
+ `;
+
+ $('aboutContent').scrollIntoView({behavior:'smooth'});
+}
+
+function inviteFriend(){
+
+ const link=contentData.settings?.inviteLink;
+
+ if(!link){
+  toast("Invitation link is not available.");
+  return;
+ }
+
+ if(navigator.share){
+  navigator.share({
+   title:'Learn With Barkat',
+   text:'Learn English with Learn With Barkat',
+   url:link
   }).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(link)
+   .then(()=>toast("Invitation link copied."));
+ }else{
+  toast("Sharing is not supported on this device.");
+ }
 }
+
+function showHelp(){
+
+ const settings=contentData.settings || {};
+
+ const email=settings.email || 'barkatalisajeeb@gmail.com';
+ const telegram=settings.telegram || 'https://t.me/Barkatalisajeeb';
+
+ $('helpContent').innerHTML=`
+  <div class="card">
+   <h3>Help & Contact</h3>
+   <a href="mailto:${escapeHTML(email)}"
+    style="display:block;background:#d93636;color:white;padding:13px;text-align:center;border-radius:9px;text-decoration:none;margin:10px 0">
+    Email Support
+   </a>
+   <a href="${escapeHTML(telegram)}"
+    target="_blank" rel="noopener noreferrer"
+    style="display:block;background:#168bd1;color:white;padding:13px;text-align:center;border-radius:9px;text-decoration:none">
+    Telegram Support
+   </a>
+  </div>
+ `;
+
+ $('helpContent').scrollIntoView({behavior:'smooth'});
+}
+
+/* =====================================
+   17. INITIALIZE APPLICATION
+===================================== */
+
+const savedTheme=localStorage.getItem('linguaTheme') || 'deep';
+setTheme(savedTheme);
+
+initialize();
+
 </script>
 </body>
 </html>
