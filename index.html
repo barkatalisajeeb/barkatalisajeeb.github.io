@@ -193,7 +193,16 @@ th,td{
 }
 th{color:var(--blue);background:var(--panel2)}
 .word-table{overflow-x:auto}
-.word-table table{min-width:440px}
+.word-table table{min-width:520px}
+#dayDetail .word-table table{min-width:520px}
+.word-table th:first-child,
+.word-table td:first-child{
+ white-space:nowrap;
+ min-width:90px;
+}
+.word-table td{
+ overflow-wrap:break-word;
+}
 .pill{
  display:inline-block;
  padding:5px 9px;
@@ -385,7 +394,10 @@ select{
 <div id="app">
 
 <header>
- <div class="logo">LEARN WITH BARKAT</div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <button id="topBackBtn" class="action-btn" style="display:none;padding:7px 12px" onclick="navigate('home')">←</button>
+  <div class="logo">LEARN WITH BARKAT</div>
+ </div>
  <div class="status" id="connection">Connecting...</div>
 </header>
 
@@ -473,6 +485,7 @@ select{
  <h2>Weekly Lessons</h2>
  <p class="subtitle">Complete each day to unlock the next lesson.</p>
  <div id="weekTabs" class="week-tabs"></div>
+ <button class="primary" style="width:100%;margin:10px 0" onclick="startQuiz(currentWeek)">🏆 Week <span id="quizWeekLabel">1</span> Quiz দাও</button>
  <div id="dayList"></div>
 </section>
 
@@ -668,6 +681,7 @@ async function initialize(){
    }
 
    uid = user.uid;
+   db.ref('users/'+uid+'/lastActive').set(Date.now());
    loadUser();
    startRealtimeListeners();
    
@@ -747,11 +761,13 @@ function renderContent(type){
 
  if(type==='vocabulary') renderVocabulary();
  if(type==='sentences') renderSentences();
- if(type==='lessons') renderLessons();
+ if(type==='lessons'){
+  renderLessons();
+  if($('quizWeekLabel')) $('quizWeekLabel').textContent=currentWeek;
+ }
  if(type==='tricks') renderTricks();
  if(type==='settings') renderSettings();
 }
-
 /* =====================================
    6. NAVIGATION
 ===================================== */
@@ -773,6 +789,9 @@ function navigate(page){
 
  const banner=$('homeBanner');
  banner.style.display=page==='home'?'flex':'none';
+
+ const backBtn=$('topBackBtn');
+ if(backBtn) backBtn.style.display = page==='home' ? 'none' : 'block';
 
  if(page==='analysis') renderAnalysis();
  if(page==='profile') renderProfile();
@@ -872,6 +891,7 @@ function renderLessons(){
   btn.onclick=()=>{
    currentWeek=week;
    renderLessons();
+   if($('quizWeekLabel')) $('quizWeekLabel').textContent=currentWeek;
   };
 
   tabs.appendChild(btn);
@@ -957,7 +977,7 @@ function openDay(week,day){
 
  let html=`
   <div class="card">
-   <h3>1. Today's Story</h3>
+   <h3>1. Today's Story-A</h3>
    <div class="english">${escapeHTML(story.english)}</div>
    <div class="bangla">${escapeHTML(story.bangla)}</div>
   </div>
@@ -973,7 +993,7 @@ function openDay(week,day){
   </div>
 
   <div class="card">
-   <h3>3. Another Story</h3>
+   <h3>3.Story-B</h3>
    <div class="english">${escapeHTML(firstStory.english)}</div>
    <div class="bangla">${escapeHTML(firstStory.bangla)}</div>
   </div>
@@ -982,14 +1002,21 @@ function openDay(week,day){
    <h3>4. Synonyms / Antonyms</h3>
    <div class="word-table">
     <table>
-     <tr><th>Word</th><th>Synonym</th><th>Antonym</th></tr>
-     ${vocabulary.map(v=>`
+     <thead>
       <tr>
-       <td>${escapeHTML(v.word)}</td>
-       <td>${getArray(v.synonyms).map(escapeHTML).join(', ')}</td>
-       <td>${getArray(v.antonyms).map(escapeHTML).join(', ')}</td>
+       <th>Word</th>
+       <th>Synonym</th>
+       <th>Antonym</th>
       </tr>
-     `).join('')}
+     </thead>
+     <tbody>
+     ${vocabulary.map(v=>{
+       const word = typeof v === 'string' ? v : (v.word || '');
+       const syn = typeof v === 'string' ? '' : getArray(v.synonyms).map(escapeHTML).join(', ');
+       const ant = typeof v === 'string' ? '' : getArray(v.antonyms).map(escapeHTML).join(', ');
+       return `<tr><td><b>${escapeHTML(word)}</b></td><td>${syn}</td><td>${ant}</td></tr>`;
+     }).join('')}
+     </tbody>
     </table>
    </div>
   </div>
@@ -1442,12 +1469,15 @@ function renderSettings(){
 
 function showAbout(){
 
- const text=contentData.settings?.about || '';
+ const text=contentData.settings?.about || 'Learn With Barkat - Learn English Easily\n\nWHAT YOU WILL GET IN THIS APP:\n\n** 1. VOCABULARY LAB **\nLearn new Words every day, with Synonym and Antonym.\n\n** 2. SENTENCE LAB **\nLearn to make sentences with easy Structures.\n\n** 3. DAILY LESSON **\nComplete 1 Day every day, then the next Day will unlock.\n\n** 4. HIDDEN TRICK **\nSmart tricks to learn English easily and faster.\n\n** 5. WEEKLY QUIZ **\nMCQ exam every week. Test yourself, earn Points, win Badges.\n\n** 6. POINTS AND BADGE **\nComplete 7 days to get 7 Days King.\n\n** PRIVACY POLICY **\nThis app does not ask for or see anyone\'s private information. This app is fully safe and 80% ads free.\n\nLearn English. Improve Every Day.\n\nCreated by: Barkat Ali Sajeeb';
+
+ let html=escapeHTML(text).replace(/\n/g,'<br>');
+ html=html.replace(/\*\*(.*?)\*\*/g,'<div style="background:#142951;border:1px solid var(--blue);padding:10px 12px;border-radius:10px;margin:10px 0;color:var(--blue);font-weight:900;text-align:center">$1</div>');
 
  $('aboutContent').innerHTML=`
   <div style="line-height:1.9;padding:12px">
    <h3>About Learn With Barkat</h3>
-   ${escapeHTML(text).replace(/\n/g,'<br>')}
+   ${html}
   </div>
  `;
 
